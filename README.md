@@ -10,10 +10,10 @@ Threshold selected on the **validation split** to target 95% recall; test set (5
 
 | Model | Test accuracy | Positive-class F1 | ROC-AUC | Threshold (val) |
 |---|:---:|:---:|:---:|:---:|
-| Swin-Base (`swin_base_patch4_window7_224`) | 91.2% | 0.9425 | 0.921 | 0.227 |
-| ResNet50 | 91.2% | 0.9383 | 0.971 | 0.359 |
+| Swin-Base (`swin_base_patch4_window7_224`) | 96.49% | 0.9756 | 0.9905 | 0.691 |
+| ResNet50 | 85.96% | 0.9024 | 0.9540 | 0.503 |
 
-The test split is small (57 images), so a gap of a few images is within noise: treat the two models as comparable rather than ranked. ResNet50 achieves a higher ROC-AUC (0.971 vs 0.921) while Swin-Base reaches higher recall at the chosen threshold (97.6% vs 90.5%). `main.py` selects the threshold on the validation split and writes `results/metrics_<model>.json` (accuracy, precision, recall, F1, ROC-AUC, confusion matrix at the validation-selected threshold and at 0.5).
+The test split is small (57 images), so a gap of a few images is within noise. In the latest GPU run, Swin-Base achieves higher test accuracy (96.49% vs 85.96%), precision (100.00% vs 92.50%), recall (95.24% vs 88.10%), and ROC-AUC (0.9905 vs 0.9540) at its validation-selected threshold. `main.py` selects the threshold on the validation split and writes `results/metrics_<model>.json` (accuracy, precision, recall, F1, ROC-AUC, confusion matrix at the validation-selected threshold and at 0.5).
 
 ## Method
 
@@ -39,17 +39,19 @@ git clone https://github.com/GunjanRoy4224/Sickle-Cell-Disease-Detection.git
 cd Sickle-Cell-Disease-Detection
 pip install -r requirements.txt
 
-python main.py          # trains both models, saves weights, results/*.json and Grad-CAM figures
-streamlit run app.py    # dashboard: upload an image, switch model, adjust threshold
+python main.py                  # trains both models, saves weights, results/*.json and Grad-CAM figures
+streamlit run dashboard/app.py  # recruiter-ready demo dashboard (evaluation + live Grad-CAM when weights exist)
+streamlit run app.py            # original minimal inference app
 ```
 
-The dashboard reads default thresholds from `results/thresholds.json` (written by `main.py`).
+The dashboard reads default thresholds and evaluation metrics from `results/thresholds.json` and `results/metrics_*.json` (written by `main.py`).
 
 ## Structure
 
 ```text
 main.py            tuning, training, threshold selection, evaluation
-app.py             Streamlit dashboard with Grad-CAM
+app.py             original minimal Streamlit app
+dashboard/         recruiter-ready Streamlit demo (app.py, requirements.txt, README.md)
 src/               config, data setup, model factory (timm), training engine, Grad-CAM, utilities
 ```
 
