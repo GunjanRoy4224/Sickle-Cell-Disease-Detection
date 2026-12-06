@@ -2,6 +2,8 @@
 
 Binary classification of blood-smear microscopy images with explainability (Grad-CAM) and a Streamlit demo. The project compares a Vision Transformer (Swin-Base) against a CNN baseline (ResNet50) and tunes the decision threshold toward high recall, since a missed positive is the costly error.
 
+**Live Dashboard:** https://sickle-cell-disease-detection.streamlit.app/
+
 > Research demo. Not a medical device and not for diagnosis.
 
 ## Results
