@@ -22,6 +22,8 @@ archive/
 
 # PyTorch Model Checkpoints
 *.pth
+!weights/
+!weights/*.pth
 *.pt
 *.ckpt
 
